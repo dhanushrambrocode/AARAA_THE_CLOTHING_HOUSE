@@ -61,22 +61,26 @@ export default function AdminDashboard() {
         
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {statCards.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              className="bg-background p-6 border border-border"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-              data-testid={"'stat-card-' + index}"}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <stat.icon className={w-8 h-8  + stat.color}"} />
-              </div>
-              <p className="text-3xl font-bold mb-1">{stat.value}</p>
-              <p className="text-sm text-muted-foreground">{stat.label}</p>
-            </motion.div>
-          ))}
+          {statCards.map((stat, index) => {
+            const testId = 'stat-card-' + index;
+            const iconClass = 'w-8 h-8 ' + stat.color;
+            return (
+              <motion.div
+                key={stat.label}
+                className="bg-background p-6 border border-border"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.1 }}
+                data-testid={testId}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <stat.icon className={iconClass} />
+                </div>
+                <p className="text-3xl font-bold mb-1">{stat.value}</p>
+                <p className="text-sm text-muted-foreground">{stat.label}</p>
+              </motion.div>
+            );
+          })}
         </div>
         
         {/* Quick Actions */}
