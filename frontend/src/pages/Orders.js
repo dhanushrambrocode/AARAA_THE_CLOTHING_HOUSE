@@ -116,7 +116,8 @@ export default function Orders() {
                   </div>
                 </div>
               </Link>
-            ))}
+            );
+          })}
           </div>
         )}
       </div>
