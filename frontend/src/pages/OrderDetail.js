@@ -96,7 +96,7 @@ export default function OrderDetail() {
                     })}
                   </p>
                 </div>
-                <Badge className={`${getStatusColor(order.status)} text-white capitalize`} data-testid="order-status-badge">
+                <Badge className={getStatusColor(order.status) + ' text-white capitalize'} data-testid="order-status-badge">
                   {order.status}
                 </Badge>
               </div>
