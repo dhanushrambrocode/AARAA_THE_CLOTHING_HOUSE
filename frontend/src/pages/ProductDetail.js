@@ -20,6 +20,7 @@ export default function ProductDetail() {
   
   useEffect(() => {
     loadProduct();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
   
   const loadProduct = async () => {
@@ -55,7 +56,6 @@ export default function ProductDetail() {
     } catch (error) {
       if (error.response?.status === 401) {
         toast.error('Please login to add items to cart');
-        // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
         const redirectUrl = window.location.origin + '/';
         window.location.href = 'https://auth.emergentagent.com/?redirect=' + encodeURIComponent(redirectUrl);
       } else {
@@ -98,7 +98,6 @@ export default function ProductDetail() {
       
       <div className="container mx-auto px-4 md:px-8 max-w-7xl py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Images */}
           <div>
             <motion.div
               className="aspect-[3/4] mb-4"
@@ -135,7 +134,6 @@ export default function ProductDetail() {
             )}
           </div>
           
-          {/* Details */}
           <div>
             <h1 
               className="text-4xl md:text-5xl tracking-tight mb-4"
@@ -163,7 +161,6 @@ export default function ProductDetail() {
               {product.description}
             </p>
             
-            {/* Size Selection */}
             {product.sizes.length > 0 && (
               <div className="mb-6">
                 <label className="text-sm uppercase tracking-widest mb-2 block">Size</label>
@@ -180,7 +177,6 @@ export default function ProductDetail() {
               </div>
             )}
             
-            {/* Color Selection */}
             {product.colors.length > 0 && (
               <div className="mb-6">
                 <label className="text-sm uppercase tracking-widest mb-2 block">Color</label>
@@ -203,7 +199,6 @@ export default function ProductDetail() {
               </div>
             )}
             
-            {/* Quantity */}
             <div className="mb-8">
               <label className="text-sm uppercase tracking-widest mb-2 block">Quantity</label>
               <div className="flex items-center space-x-4">
@@ -228,7 +223,6 @@ export default function ProductDetail() {
               <p className="text-sm text-muted-foreground mt-2">{product.stock} items in stock</p>
             </div>
             
-            {/* Actions */}
             <div className="flex gap-4">
               <Button
                 onClick={handleAddToCart}
