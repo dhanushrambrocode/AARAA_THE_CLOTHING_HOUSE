@@ -295,8 +295,10 @@ export default function Checkout() {
               <div className="space-y-3">
                 {cartItems.map((item, index) => {
                   const price = item.product.discount_price || item.product.price;
+                  const itemKey = item.product_id + '-' + item.size + '-' + item.color;
+                  const testId = 'checkout-item-' + index;
                   return (
-                    <div key={`${item.product_id}-${item.size}-${item.color}"} className="flex gap-4 p-4 border border-border" data-testid={"'checkout-item-' + index}"}>
+                    <div key={itemKey} className="flex gap-4 p-4 border border-border" data-testid={testId}>
                       <img
                         src={item.product.images[0] || 'https://via.placeholder.com/100'}
                         alt={item.product.name}
