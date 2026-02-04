@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     { label: 'Total Products', value: stats.total_products, icon: Package, color: 'text-blue-600' },
     { label: 'Total Orders', value: stats.total_orders, icon: ShoppingCart, color: 'text-green-600' },
     { label: 'Total Customers', value: stats.total_customers, icon: Users, color: 'text-purple-600' },
-    { label: 'Total Revenue', value: `₹${stats.total_revenue.toLocaleString()}", icon: DollarSign, color: 'text-orange-600' },
+    { label: 'Total Revenue', value: '₹' + stats.total_revenue.toLocaleString(), icon: DollarSign, color: 'text-orange-600' },
   ] : [];
   
   if (loading) {
