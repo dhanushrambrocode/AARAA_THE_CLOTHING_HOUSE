@@ -107,12 +107,13 @@ export default function Wishlist() {
                   size="icon"
                   onClick={() => removeFromWishlist(product.product_id)}
                   className="absolute top-2 right-2 rounded-full bg-white"
-                  data-testid={"'remove-wishlist-' + product.product_id'}
+                  data-testid={removeTestId}
                 >
                   <Trash2 className="w-4 h-4 text-destructive" />
                 </Button>
               </div>
-            ))}
+            );
+          })}
           </div>
         )}
       </div>
