@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Package } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import Navbar from '@/components/Navbar';
@@ -58,6 +58,8 @@ export default function OrderDetail() {
   
   if (!order) return null;
   
+  const statusColorClass = getStatusColor(order.status) + ' text-white capitalize';
+  
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -96,7 +98,7 @@ export default function OrderDetail() {
                     })}
                   </p>
                 </div>
-                <Badge className={getStatusColor(order.status) + ' text-white capitalize'} data-testid="order-status-badge">
+                <Badge className={statusColorClass} data-testid="order-status-badge">
                   {order.status}
                 </Badge>
               </div>
@@ -108,6 +110,7 @@ export default function OrderDetail() {
               </h2>
               <div className="space-y-3">
                 {order.items.map((item, index) => {
+                  const totalPrice = item.price * item.quantity;
                   const testId = 'order-item-' + index;
                   return (
                     <div key={index} className="flex gap-4 p-4 border border-border" data-testid={testId}>
@@ -124,7 +127,7 @@ export default function OrderDetail() {
                         <p className="text-sm">Quantity: {item.quantity}</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-bold">₹{(item.price * item.quantity).toLocaleString()}</p>
+                        <p className="font-bold">₹{totalPrice.toLocaleString()}</p>
                       </div>
                     </div>
                   );
