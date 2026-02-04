@@ -147,12 +147,15 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-            {featuredProducts.map((product) => (
-              <Link
-                key={product.product_id}
-                to={`/product/${product.product_id}"}
-                data-testid={"'featured-product-' + product.product_id}"}
-              >
+            {featuredProducts.map((product) => {
+              const productUrl = '/product/' + product.product_id;
+              const testId = 'featured-product-' + product.product_id;
+              return (
+                <Link
+                  key={product.product_id}
+                  to={productUrl}
+                  data-testid={testId}
+                >
                 <motion.div
                   className="group relative overflow-hidden bg-transparent"
                   whileHover={{ y: -8 }}
