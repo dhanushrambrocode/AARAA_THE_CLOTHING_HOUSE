@@ -97,11 +97,13 @@ export default function Cart() {
             <div className="lg:col-span-2 space-y-4">
               {cartItems.map((item, index) => {
                 const price = item.product.discount_price || item.product.price;
+                const itemKey = item.product_id + '-' + item.size + '-' + item.color;
+                const testId = 'cart-item-' + index;
                 return (
                   <div
-                    key={`${item.product_id}-${item.size}-${item.color}"}
+                    key={itemKey}
                     className="flex gap-4 p-4 border border-border"
-                    data-testid={"'cart-item-' + index}"}
+                    data-testid={testId}
                   >
                     <img
                       src={item.product.images[0] || 'https://via.placeholder.com/150'}
