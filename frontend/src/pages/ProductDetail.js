@@ -116,16 +116,21 @@ export default function ProductDetail() {
             
             {product.images.length > 1 && (
               <div className="grid grid-cols-4 gap-4">
-                {product.images.map((image, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setSelectedImage(index)}
-                    className={`aspect-square border-2 ${selectedImage === index ? 'border-primary' : 'border-transparent'}`}
-                    data-testid={`product-thumbnail-${index}`}
-                  >
-                    <img src={image} alt={`${product.name} ${index + 1}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
+                {product.images.map((image, index) => {
+                  const borderClass = selectedImage === index ? 'border-primary' : 'border-transparent';
+                  const altText = product.name + ' ' + (index + 1);
+                  const testId = 'product-thumbnail-' + index;
+                  return (
+                    <button
+                      key={index}
+                      onClick={() => setSelectedImage(index)}
+                      className={'aspect-square border-2 ' + borderClass}
+                      data-testid={testId}
+                    >
+                      <img src={image} alt={altText} className="w-full h-full object-cover" />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
