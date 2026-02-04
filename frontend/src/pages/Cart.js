@@ -142,7 +142,7 @@ export default function Cart() {
                         variant="ghost"
                         size="icon"
                         onClick={() => removeItem(item)}
-                        data-testid={"'remove-item-' + index}"}
+                        data-testid={'remove-item-' + index}
                       >
                         <Trash2 className="w-4 h-4 text-destructive" />
                       </Button>
