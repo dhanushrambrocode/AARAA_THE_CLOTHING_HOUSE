@@ -1,0 +1,192 @@
+{
+  "typography": {
+    "font_family": {
+      "headings": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "sizes": {
+      "display": "text-6xl md:text-8xl tracking-tighter leading-none",
+      "h1": "text-5xl md:text-6xl tracking-tight leading-tight",
+      "h2": "text-4xl md:text-5xl tracking-tight",
+      "h3": "text-2xl md:text-3xl tracking-normal",
+      "body_lg": "text-lg md:text-xl leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm tracking-wide uppercase"
+    },
+    "usage_rules": [
+      "Use Playfair Display for all H1, H2, and Hero text.",
+      "Use Manrope for all body text, navigation, and UI elements.",
+      "Headings must use tight tracking (tracking-tight).",
+      "Captions and labels must be uppercase with wide tracking (tracking-widest)."
+    ]
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "background": "#FFFFFF",
+      "foreground": "#1A1A1A",
+      "primary": "#1A1A1A",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F5F5F5",
+      "secondary_foreground": "#1A1A1A",
+      "accent": "#D4C4B7",
+      "accent_foreground": "#1A1A1A",
+      "muted": "#F9F9F9",
+      "muted_foreground": "#737373",
+      "border": "#E5E5E5",
+      "input": "#E5E5E5",
+      "ring": "#1A1A1A"
+    },
+    "gradients": {
+      "subtle_overlay": "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%)",
+      "hero_fade": "linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%)"
+    },
+    "rules": [
+      "Do not use full-screen gradients.",
+      "Use solid colors for backgrounds.",
+      "Use the Accent color (#D4C4B7) sparingly for highlights or specific section backgrounds.",
+      "Text contrast must meet WCAG AA standards."
+    ]
+  },
+  "visual_enhancers": {
+    "radius": {
+      "default": "0px",
+      "buttons": "9999px",
+      "cards": "0px",
+      "inputs": "0px"
+    },
+    "shadows": {
+      "soft": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+      "hover": "0 10px 25px -5px rgba(0, 0, 0, 0.1)",
+      "sharp": "4px 4px 0px 0px rgba(0,0,0,1)"
+    },
+    "borders": {
+      "default": "1px solid #E5E5E5",
+      "active": "1px solid #1A1A1A"
+    },
+    "textures": [
+      "Use subtle grain overlays on solid backgrounds to add depth.",
+      "Use 'folded clothes' textures as parallax backgrounds for specific sections."
+    ]
+  },
+  "component_rules": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-8 py-6 text-sm uppercase tracking-widest transition-all duration-300",
+      "secondary": "bg-transparent border border-primary text-primary hover:bg-primary hover:text-primary-foreground rounded-full px-8 py-6 text-sm uppercase tracking-widest transition-all duration-300",
+      "ghost": "hover:bg-accent hover:text-accent-foreground rounded-full px-4 py-2"
+    },
+    "cards": {
+      "product": "group relative overflow-hidden bg-transparent border-none rounded-none",
+      "feature": "bg-secondary p-8 border border-border hover:border-primary transition-colors duration-300"
+    },
+    "inputs": {
+      "default": "rounded-none border-b border-input bg-transparent px-0 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-primary disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "navigation": {
+      "wrapper": "sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60",
+      "link": "text-sm font-medium transition-colors hover:text-primary/80"
+    }
+  },
+  "grids_and_layouts": {
+    "container": "container mx-auto px-4 md:px-8 max-w-7xl",
+    "section_spacing": "py-20 md:py-32",
+    "grid_systems": [
+      {
+        "name": "Product Grid",
+        "classes": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12"
+      },
+      {
+        "name": "Bento Grid",
+        "classes": "grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[400px]"
+      },
+      {
+        "name": "Asymmetric Hero",
+        "classes": "grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      }
+    ]
+  },
+  "motion": {
+    "library": "framer-motion",
+    "settings": {
+      "transition": {
+        "type": "spring",
+        "stiffness": 100,
+        "damping": 20
+      }
+    },
+    "animations": {
+      "fade_in_up": {
+        "initial": { "opacity": 0, "y": 20 },
+        "animate": { "opacity": 1, "y": 0 },
+        "transition": { "duration": 0.6, "ease": "easeOut" }
+      },
+      "stagger_children": {
+        "animate": { "transition": { "staggerChildren": 0.1 } }
+      },
+      "hover_scale": {
+        "whileHover": { "scale": 1.02 }
+      }
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure all text meets WCAG AA standards (4.5:1 for normal text).",
+    "focus_states": "Visible focus rings on all interactive elements.",
+    "aria_labels": "Required for all icon-only buttons.",
+    "reduced_motion": "Respect prefers-reduced-motion media query."
+  },
+  "media": {
+    "image_urls": {
+      "hero": [
+        {
+          "url": "https://images.unsplash.com/photo-1762395271659-9465152c7e72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwZmFzaGlvbiUyMG1vZGVsJTIwc3R1ZGlvfGVufDB8fHx8MTc3MDE4OTc4OHww&ixlib=rb-4.1.0&q=85",
+          "description": "Young woman in jeans and tank top - Hero Main"
+        },
+        {
+          "url": "https://images.unsplash.com/photo-1762509547577-76aa7cf87c62?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwZmFzaGlvbiUyMG1vZGVsJTIwc3R1ZGlvfGVufDB8fHx8MTc3MDE4OTc4OHww&ixlib=rb-4.1.0&q=85",
+          "description": "Woman in white dress arms crossed - Hero Secondary"
+        }
+      ],
+      "categories": {
+        "women": "https://images.unsplash.com/photo-1768825210694-85b9ccef2260?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwZmFzaGlvbiUyMG1vZGVsJTIwc3R1ZGlvfGVufDB8fHx8MTc3MDE4OTc4OHww&ixlib=rb-4.1.0&q=85",
+        "men": "https://images.unsplash.com/photo-1764698072685-f01c10bd2dca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxtZW4lMjBmYXNoaW9uJTIwbWluaW1hbGlzdCUyMHN0dWRpbyUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MDE4OTgxMHww&ixlib=rb-4.1.0&q=85",
+        "accessories": "https://images.unsplash.com/photo-1585488433921-f2ce041b2d64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBoYW5kYmFnJTIwbWluaW1hbGlzdCUyMHByb2R1Y3QlMjBzaG90fGVufDB8fHx8MTc3MDE4OTgxNXww&ixlib=rb-4.1.0&q=85"
+      },
+      "textures": [
+        "https://images.unsplash.com/photo-1758537698215-af1e35acb911?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxmb2xkZWQlMjBjbG90aGVzJTIwdGV4dHVyZSUyMGZhYnJpY3xlbnwwfHx8fDE3NzAxODk3OTR8MA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1731401545002-db7dd5e3162b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxmb2xkZWQlMjBjbG90aGVzJTIwdGV4dHVyZSUyMGZhYnJpY3xlbnwwfHx8fDE3NzAxODk3OTR8MA&ixlib=rb-4.1.0&q=85"
+      ],
+      "store_interior": [
+        "https://images.unsplash.com/photo-1769107805465-bfd41863f1a0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxjbG90aGluZyUyMHN0b3JlJTIwaW50ZXJpb3IlMjBib3V0aXF1ZXxlbnwwfHx8fDE3NzAxODk3ODl8MA&ixlib=rb-4.1.0&q=85"
+      ]
+    }
+  },
+  "3d_libraries": {
+    "recommended": "None",
+    "note": "Use high-quality 2D imagery and Framer Motion for parallax effects instead of 3D to maintain the minimalist aesthetic."
+  },
+  "instructions_to_main_agent": [
+    "Implement a 'Light Mode' only design. Do not implement a dark mode toggle unless explicitly requested by the user.",
+    "Use 'Playfair Display' for all headings to give a luxury fashion magazine feel.",
+    "Ensure generous whitespace (p-12, p-24) between sections.",
+    "Use the 'Bento Grid' layout for the 'Featured Collections' section.",
+    "Product cards should be minimal: Image -> Title -> Price. No borders, no shadows on default state.",
+    "Use 'Lenis' for smooth scrolling to enhance the premium feel.",
+    "For the 'About' section, use the 'store_interior' image with a text overlay.",
+    "Ensure the 'Add to Cart' button is sticky on mobile product pages."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text or backgrounds.",
+    "Avoid generic centered layouts; use asymmetry.",
+    "Use 2-3x more spacing than typical designs.",
+    "Every interaction needs micro-animations.",
+    "All interactive elements MUST include a data-testid attribute."
+  ]
+}
