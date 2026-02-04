@@ -96,12 +96,15 @@ export default function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {categories.map((category) => (
-              <Link
-                key={category.category_id}
-                to={`/products?category=${category.slug}"}
-                data-testid={"'category-' + category.slug}"}
-              >
+            {categories.map((category) => {
+              const categoryUrl = '/products?category=' + category.slug;
+              const testId = 'category-' + category.slug;
+              return (
+                <Link
+                  key={category.category_id}
+                  to={categoryUrl}
+                  data-testid={testId}
+                >
                 <motion.div
                   className="relative overflow-hidden group cursor-pointer"
                   whileHover={{ scale: 1.02 }}
