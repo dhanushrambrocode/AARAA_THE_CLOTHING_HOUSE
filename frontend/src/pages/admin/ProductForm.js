@@ -105,44 +105,44 @@ export default function AdminProductForm() {
   };
   
   const handleRemoveImage = (index) => {
-    setFormData(prev => ({
-      ...prev,
-      images: prev.images.filter((_, i) => i !== index)
-    }));
+    setFormData(prev => {
+      const newImages = prev.images.filter((_, i) => i !== index);
+      return Object.assign({}, prev, { images: newImages });
+    });
   };
   
   const handleAddSize = () => {
     if (sizeInput && !formData.sizes.includes(sizeInput)) {
-      setFormData(prev => ({
-        ...prev,
-        sizes: [...prev.sizes, sizeInput]
-      }));
+      setFormData(prev => {
+        const newSizes = prev.sizes.concat([sizeInput]);
+        return Object.assign({}, prev, { sizes: newSizes });
+      });
       setSizeInput('');
     }
   };
   
   const handleRemoveSize = (size) => {
-    setFormData(prev => ({
-      ...prev,
-      sizes: prev.sizes.filter(s => s !== size)
-    }));
+    setFormData(prev => {
+      const newSizes = prev.sizes.filter(s => s !== size);
+      return Object.assign({}, prev, { sizes: newSizes });
+    });
   };
   
   const handleAddColor = () => {
     if (colorInput && !formData.colors.includes(colorInput)) {
-      setFormData(prev => ({
-        ...prev,
-        colors: [...prev.colors, colorInput]
-      }));
+      setFormData(prev => {
+        const newColors = prev.colors.concat([colorInput]);
+        return Object.assign({}, prev, { colors: newColors });
+      });
       setColorInput('');
     }
   };
   
   const handleRemoveColor = (color) => {
-    setFormData(prev => ({
-      ...prev,
-      colors: prev.colors.filter(c => c !== color)
-    }));
+    setFormData(prev => {
+      const newColors = prev.colors.filter(c => c !== color);
+      return Object.assign({}, prev, { colors: newColors });
+    });
   };
   
   const handleSubmit = async (e) => {
