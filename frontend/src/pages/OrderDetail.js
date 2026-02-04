@@ -140,7 +140,7 @@ export default function OrderDetail() {
                 <p className="font-medium">{order.address.name}</p>
                 <p className="text-sm text-muted-foreground">{order.address.phone}</p>
                 <p className="text-sm mt-2">
-                  {order.address.address_line1}, {order.address.address_line2 && `${order.address.address_line2}, `}
+                  {order.address.address_line1}, {order.address.address_line2 ? order.address.address_line2 + ', ' : ''}
                   {order.address.city}, {order.address.state} - {order.address.pincode}
                 </p>
               </div>
