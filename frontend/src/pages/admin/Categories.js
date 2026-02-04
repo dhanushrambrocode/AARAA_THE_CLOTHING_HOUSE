@@ -184,7 +184,7 @@ export default function AdminCategories() {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-testid="categories-grid">
           {categories.map((category) => (
-            <div key={category.category_id} className="bg-background border border-border p-6" data-testid={`category-card-${category.slug}`}>
+            <div key={category.category_id} className="bg-background border border-border p-6" data-testid={`category-card-${category.slug}"}>
               {category.image_url && (
                 <img
                   src={category.image_url}

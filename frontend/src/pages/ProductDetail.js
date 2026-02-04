@@ -57,7 +57,7 @@ export default function ProductDetail() {
         toast.error('Please login to add items to cart');
         // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
         const redirectUrl = window.location.origin + '/';
-        window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
+        window.location.href = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}";
       } else {
         toast.error('Failed to add to cart');
       }

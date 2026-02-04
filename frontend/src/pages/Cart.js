@@ -99,9 +99,9 @@ export default function Cart() {
                 const price = item.product.discount_price || item.product.price;
                 return (
                   <div
-                    key={`${item.product_id}-${item.size}-${item.color}`}
+                    key={`${item.product_id}-${item.size}-${item.color}"}
                     className="flex gap-4 p-4 border border-border"
-                    data-testid={`cart-item-${index}`}
+                    data-testid={`cart-item-${index}"}
                   >
                     <img
                       src={item.product.images[0] || 'https://via.placeholder.com/150'}
@@ -120,16 +120,16 @@ export default function Cart() {
                           variant="outline"
                           size="icon"
                           onClick={() => updateQuantity(item, item.quantity - 1)}
-                          data-testid={`decrease-quantity-${index}`}
+                          data-testid={`decrease-quantity-${index}"}
                         >
                           <Minus className="w-4 h-4" />
                         </Button>
-                        <span className="w-12 text-center" data-testid={`item-quantity-${index}`}>{item.quantity}</span>
+                        <span className="w-12 text-center" data-testid={`item-quantity-${index}"}>{item.quantity}</span>
                         <Button
                           variant="outline"
                           size="icon"
                           onClick={() => updateQuantity(item, item.quantity + 1)}
-                          data-testid={`increase-quantity-${index}`}
+                          data-testid={`increase-quantity-${index}"}
                         >
                           <Plus className="w-4 h-4" />
                         </Button>
@@ -140,7 +140,7 @@ export default function Cart() {
                         variant="ghost"
                         size="icon"
                         onClick={() => removeItem(item)}
-                        data-testid={`remove-item-${index}`}
+                        data-testid={`remove-item-${index}"}
                       >
                         <Trash2 className="w-4 h-4 text-destructive" />
                       </Button>

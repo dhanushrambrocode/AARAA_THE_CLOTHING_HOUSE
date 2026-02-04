@@ -99,8 +99,8 @@ export default function Home() {
             {categories.map((category) => (
               <Link
                 key={category.category_id}
-                to={`/products?category=${category.slug}`}
-                data-testid={`category-${category.slug}`}
+                to={`/products?category=${category.slug}"}
+                data-testid={`category-${category.slug}"}
               >
                 <motion.div
                   className="relative overflow-hidden group cursor-pointer"
@@ -150,8 +150,8 @@ export default function Home() {
             {featuredProducts.map((product) => (
               <Link
                 key={product.product_id}
-                to={`/product/${product.product_id}`}
-                data-testid={`featured-product-${product.product_id}`}
+                to={`/product/${product.product_id}"}
+                data-testid={`featured-product-${product.product_id}"}
               >
                 <motion.div
                   className="group relative overflow-hidden bg-transparent"

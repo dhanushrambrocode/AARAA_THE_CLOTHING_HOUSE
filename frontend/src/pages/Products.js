@@ -117,8 +117,8 @@ export default function Products() {
             {products.map((product) => (
               <Link
                 key={product.product_id}
-                to={`/product/${product.product_id}`}
-                data-testid={`product-card-${product.product_id}`}
+                to={`/product/${product.product_id}"}
+                data-testid={`product-card-${product.product_id}"}
               >
                 <motion.div
                   className="group relative overflow-hidden bg-transparent"

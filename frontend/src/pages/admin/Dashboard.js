@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     { label: 'Total Products', value: stats.total_products, icon: Package, color: 'text-blue-600' },
     { label: 'Total Orders', value: stats.total_orders, icon: ShoppingCart, color: 'text-green-600' },
     { label: 'Total Customers', value: stats.total_customers, icon: Users, color: 'text-purple-600' },
-    { label: 'Total Revenue', value: `₹${stats.total_revenue.toLocaleString()}`, icon: DollarSign, color: 'text-orange-600' },
+    { label: 'Total Revenue', value: `₹${stats.total_revenue.toLocaleString()}", icon: DollarSign, color: 'text-orange-600' },
   ] : [];
   
   if (loading) {
@@ -68,10 +68,10 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              data-testid={`stat-card-${index}`}
+              data-testid={`stat-card-${index}"}
             >
               <div className="flex items-center justify-between mb-2">
-                <stat.icon className={w-8 h-8  + stat.color}`} />
+                <stat.icon className={w-8 h-8  + stat.color}"} />
               </div>
               <p className="text-3xl font-bold mb-1">{stat.value}</p>
               <p className="text-sm text-muted-foreground">{stat.label}</p>

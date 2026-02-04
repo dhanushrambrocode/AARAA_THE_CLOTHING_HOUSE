@@ -296,7 +296,7 @@ export default function AdminProductForm() {
                   variant="outline"
                   size="sm"
                   onClick={() => handleRemoveSize(size)}
-                  data-testid={`size-tag-${size}`}
+                  data-testid={`size-tag-${size}"}
                 >
                   {size} <X className="w-3 h-3 ml-1" />
                 </Button>
@@ -324,7 +324,7 @@ export default function AdminProductForm() {
                   variant="outline"
                   size="sm"
                   onClick={() => handleRemoveColor(color)}
-                  data-testid={`color-tag-${color}`}
+                  data-testid={`color-tag-${color}"}
                 >
                   {color} <X className="w-3 h-3 ml-1" />
                 </Button>
@@ -355,13 +355,13 @@ export default function AdminProductForm() {
             {formData.images.length > 0 && (
               <div className="grid grid-cols-4 gap-4 mt-4">
                 {formData.images.map((image, index) => (
-                  <div key={index} className="relative group" data-testid={`uploaded-image-${index}`}>
-                    <img src={image} alt={`Product ${index + 1}`} className="w-full h-32 object-cover" />
+                  <div key={index} className="relative group" data-testid={`uploaded-image-${index}"}>
+                    <img src={image} alt={`Product ${index + 1}"} className="w-full h-32 object-cover" />
                     <button
                       type="button"
                       onClick={() => handleRemoveImage(index)}
                       className="absolute top-1 right-1 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
-                      data-testid={`remove-image-${index}`}
+                      data-testid={`remove-image-${index}"}
                     >
                       <X className="w-4 h-4" />
                     </button>
