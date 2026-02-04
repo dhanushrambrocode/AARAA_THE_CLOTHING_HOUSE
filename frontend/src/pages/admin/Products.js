@@ -128,7 +128,7 @@ export default function AdminProducts() {
                   </td>
                   <td className="p-4 text-right">
                     <div className="flex justify-end gap-2">
-                      <Link to={`/admin/products/edit/${product.product_id}"}>
+                      <Link to={'/admin/products/edit/' + product.product_id + '"}>
                         <Button variant="outline" size="sm" data-testid={"'edit-' + product.product_id}"}>
                           <Edit className="w-4 h-4" />
                         </Button>
@@ -137,7 +137,7 @@ export default function AdminProducts() {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(product.product_id)}
-                        data-testid={"'delete-' + product.product_id}"}
+                        data-testid={"'delete-' + product.product_id'}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
