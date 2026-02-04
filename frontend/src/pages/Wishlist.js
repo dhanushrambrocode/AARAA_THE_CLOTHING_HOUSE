@@ -70,9 +70,13 @@ export default function Wishlist() {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12" data-testid="wishlist-grid">
-            {products.map((product) => (
-              <div key={product.product_id} className="relative" data-testid={"'wishlist-item-' + product.product_id}"}>
-                <Link to={'/product/' + product.product_id + '"}>
+            {products.map((product) => {
+              const productUrl = '/product/' + product.product_id;
+              const testId = 'wishlist-item-' + product.product_id;
+              const removeTestId = 'remove-wishlist-' + product.product_id;
+              return (
+                <div key={product.product_id} className="relative" data-testid={testId}>
+                  <Link to={productUrl}>
                   <motion.div
                     className="group overflow-hidden bg-transparent"
                     whileHover={{ y: -8 }}
