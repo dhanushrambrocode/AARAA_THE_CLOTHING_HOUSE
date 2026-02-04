@@ -185,18 +185,20 @@ export default function ProductDetail() {
               <div className="mb-6">
                 <label className="text-sm uppercase tracking-widest mb-2 block">Color</label>
                 <div className="flex gap-2">
-                  {product.colors.map((color) => (
-                    <button
-                      key={color}
-                      onClick={() => setSelectedColor(color)}
-                      className={`px-4 py-2 border-2 rounded-full text-sm ${
-                        selectedColor === color ? 'border-primary' : 'border-border'
-                      }`}
-                      data-testid={`color-${color}`}
-                    >
-                      {color}
-                    </button>
-                  ))}
+                  {product.colors.map((color) => {
+                    const borderClass = selectedColor === color ? 'border-primary' : 'border-border';
+                    const testId = 'color-' + color;
+                    return (
+                      <button
+                        key={color}
+                        onClick={() => setSelectedColor(color)}
+                        className={'px-4 py-2 border-2 rounded-full text-sm ' + borderClass}
+                        data-testid={testId}
+                      >
+                        {color}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
