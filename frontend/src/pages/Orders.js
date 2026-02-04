@@ -87,7 +87,7 @@ export default function Orders() {
                         })}
                       </p>
                     </div>
-                    <Badge className={ + getStatusColor(order.status)} text-white capitalize`}>
+                    <Badge className={getStatusColor(order.status) + ' text-white capitalize'}>
                       {order.status}
                     </Badge>
                   </div>
