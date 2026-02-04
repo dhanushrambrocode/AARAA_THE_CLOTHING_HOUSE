@@ -71,7 +71,7 @@ export default function AdminDashboard() {
               data-testid={`stat-card-${index}`}
             >
               <div className="flex items-center justify-between mb-2">
-                <stat.icon className={`w-8 h-8 ${stat.color}`} />
+                <stat.icon className={w-8 h-8  + stat.color}`} />
               </div>
               <p className="text-3xl font-bold mb-1">{stat.value}</p>
               <p className="text-sm text-muted-foreground">{stat.label}</p>

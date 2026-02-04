@@ -257,7 +257,7 @@ export default function Checkout() {
                     <button
                       key={address.address_id}
                       onClick={() => setSelectedAddress(address)}
-                      className={`w-full text-left p-4 border-2 rounded transition-colors ${
+                      className={w-full text-left p-4 border-2 rounded transition-colors  + 
                         selectedAddress?.address_id === address.address_id
                           ? 'border-primary bg-secondary'
                           : 'border-border hover:border-primary/50'
