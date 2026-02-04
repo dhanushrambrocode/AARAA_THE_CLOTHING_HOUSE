@@ -150,7 +150,8 @@ export default function Products() {
                   </div>
                 </motion.div>
               </Link>
-            ))}
+            );
+          })}
           </div>
         )}
       </div>
