@@ -95,7 +95,7 @@ export default function AdminOrders() {
             </thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order.order_id} className="border-b border-border" data-testid={`order-row-${order.order_id}"}>
+                <tr key={order.order_id} className="border-b border-border" data-testid={"'order-row-' + order.order_id}"}>
                   <td className="p-4">
                     <p className="font-medium">{order.order_id}</p>
                   </td>
@@ -128,7 +128,7 @@ export default function AdminOrders() {
                       value={order.status}
                       onValueChange={(value) => handleStatusUpdate(order.order_id, value)}
                     >
-                      <SelectTrigger className="w-[140px]" data-testid={`status-select-${order.order_id}"}>
+                      <SelectTrigger className="w-[140px]" data-testid={"'status-select-' + order.order_id}"}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>

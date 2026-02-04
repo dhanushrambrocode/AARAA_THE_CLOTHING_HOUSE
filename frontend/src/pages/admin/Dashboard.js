@@ -68,7 +68,7 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
-              data-testid={`stat-card-${index}"}
+              data-testid={"'stat-card-' + index}"}
             >
               <div className="flex items-center justify-between mb-2">
                 <stat.icon className={w-8 h-8  + stat.color}"} />

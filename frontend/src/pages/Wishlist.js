@@ -71,7 +71,7 @@ export default function Wishlist() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12" data-testid="wishlist-grid">
             {products.map((product) => (
-              <div key={product.product_id} className="relative" data-testid={`wishlist-item-${product.product_id}"}>
+              <div key={product.product_id} className="relative" data-testid={"'wishlist-item-' + product.product_id}"}>
                 <Link to={`/product/${product.product_id}"}>
                   <motion.div
                     className="group overflow-hidden bg-transparent"
@@ -103,7 +103,7 @@ export default function Wishlist() {
                   size="icon"
                   onClick={() => removeFromWishlist(product.product_id)}
                   className="absolute top-2 right-2 rounded-full bg-white"
-                  data-testid={`remove-wishlist-${product.product_id}"}
+                  data-testid={"'remove-wishlist-' + product.product_id}"}
                 >
                   <Trash2 className="w-4 h-4 text-destructive" />
                 </Button>

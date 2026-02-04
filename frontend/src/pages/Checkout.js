@@ -262,7 +262,7 @@ export default function Checkout() {
                           ? 'border-primary bg-secondary'
                           : 'border-border hover:border-primary/50'
                       }"}
-                      data-testid={`address-${address.address_id}"}
+                      data-testid={"'address-' + address.address_id}"}
                     >
                       <div className="flex items-start justify-between">
                         <div>
@@ -292,7 +292,7 @@ export default function Checkout() {
                 {cartItems.map((item, index) => {
                   const price = item.product.discount_price || item.product.price;
                   return (
-                    <div key={`${item.product_id}-${item.size}-${item.color}"} className="flex gap-4 p-4 border border-border" data-testid={`checkout-item-${index}"}>
+                    <div key={`${item.product_id}-${item.size}-${item.color}"} className="flex gap-4 p-4 border border-border" data-testid={"'checkout-item-' + index}"}>
                       <img
                         src={item.product.images[0] || 'https://via.placeholder.com/100'}
                         alt={item.product.name}

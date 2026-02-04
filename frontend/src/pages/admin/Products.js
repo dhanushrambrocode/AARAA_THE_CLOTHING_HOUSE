@@ -92,7 +92,7 @@ export default function AdminProducts() {
             </thead>
             <tbody>
               {products.map((product) => (
-                <tr key={product.product_id} className="border-b border-border" data-testid={`product-row-${product.product_id}"}>
+                <tr key={product.product_id} className="border-b border-border" data-testid={"'product-row-' + product.product_id}"}>
                   <td className="p-4">
                     <img
                       src={product.images[0] || 'https://via.placeholder.com/80'}
@@ -129,7 +129,7 @@ export default function AdminProducts() {
                   <td className="p-4 text-right">
                     <div className="flex justify-end gap-2">
                       <Link to={`/admin/products/edit/${product.product_id}"}>
-                        <Button variant="outline" size="sm" data-testid={`edit-${product.product_id}"}>
+                        <Button variant="outline" size="sm" data-testid={"'edit-' + product.product_id}"}>
                           <Edit className="w-4 h-4" />
                         </Button>
                       </Link>
@@ -137,7 +137,7 @@ export default function AdminProducts() {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(product.product_id)}
-                        data-testid={`delete-${product.product_id}"}
+                        data-testid={"'delete-' + product.product_id}"}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
