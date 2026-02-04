@@ -70,8 +70,11 @@ export default function Orders() {
           </div>
         ) : (
           <div className="space-y-4" data-testid="orders-list">
-            {orders.map((order) => (
-              <Link key={order.order_id} to={'/orders/' + order.order_id + '"} data-testid={"'order-' + order.order_id'}>
+            {orders.map((order) => {
+              const orderUrl = '/orders/' + order.order_id;
+              const testId = 'order-' + order.order_id;
+              return (
+                <Link key={order.order_id} to={orderUrl} data-testid={testId}>
                 <div className="border border-border p-6 hover:border-primary transition-colors">
                   <div className="flex justify-between items-start mb-4">
                     <div>
