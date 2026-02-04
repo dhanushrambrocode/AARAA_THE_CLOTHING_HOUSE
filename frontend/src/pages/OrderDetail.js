@@ -107,25 +107,28 @@ export default function OrderDetail() {
                 Order Items
               </h2>
               <div className="space-y-3">
-                {order.items.map((item, index) => (
-                  <div key={index} className="flex gap-4 p-4 border border-border" data-testid={`order-item-${index}`}>
-                    <img
-                      src={item.image || 'https://via.placeholder.com/100'}
-                      alt={item.name}
-                      className="w-20 h-24 object-cover"
-                    />
-                    <div className="flex-1">
-                      <h3 className="text-base font-medium mb-1">{item.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-1">
-                        Size: {item.size} | Color: {item.color}
-                      </p>
-                      <p className="text-sm">Quantity: {item.quantity}</p>
+                {order.items.map((item, index) => {
+                  const testId = 'order-item-' + index;
+                  return (
+                    <div key={index} className="flex gap-4 p-4 border border-border" data-testid={testId}>
+                      <img
+                        src={item.image || 'https://via.placeholder.com/100'}
+                        alt={item.name}
+                        className="w-20 h-24 object-cover"
+                      />
+                      <div className="flex-1">
+                        <h3 className="text-base font-medium mb-1">{item.name}</h3>
+                        <p className="text-sm text-muted-foreground mb-1">
+                          Size: {item.size} | Color: {item.color}
+                        </p>
+                        <p className="text-sm">Quantity: {item.quantity}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold">₹{(item.price * item.quantity).toLocaleString()}</p>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-bold">₹{(item.price * item.quantity).toLocaleString()}</p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
             
