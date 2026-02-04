@@ -253,32 +253,36 @@ export default function Checkout() {
                 <p className="text-muted-foreground" data-testid="no-addresses">No addresses found. Please add a delivery address.</p>
               ) : (
                 <div className="space-y-3">
-                  {addresses.map((address) => (
-                    <button
-                      key={address.address_id}
-                      onClick={() => setSelectedAddress(address)}
-                      className={w-full text-left p-4 border-2 rounded transition-colors  + 
-                        selectedAddress?.address_id === address.address_id
-                          ? 'border-primary bg-secondary'
-                          : 'border-border hover:border-primary/50'
-                      }"}
-                      data-testid={"'address-' + address.address_id}"}
-                    >
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <p className="font-medium">{address.name}</p>
-                          <p className="text-sm text-muted-foreground">{address.phone}</p>
-                          <p className="text-sm mt-2">
-                            {address.address_line1}, {address.address_line2 && `${address.address_line2}, `}
-                            {address.city}, {address.state} - {address.pincode}
-                          </p>
+                  {addresses.map((address) => {
+                    const isSelected = selectedAddress?.address_id === address.address_id;
+                    const buttonClass = 'w-full text-left p-4 border-2 rounded transition-colors ' + 
+                      (isSelected ? 'border-primary bg-secondary' : 'border-border hover:border-primary/50');
+                    const testId = 'address-' + address.address_id;
+                    const addressLine2 = address.address_line2 ? address.address_line2 + ', ' : '';
+                    
+                    return (
+                      <button
+                        key={address.address_id}
+                        onClick={() => setSelectedAddress(address)}
+                        className={buttonClass}
+                        data-testid={testId}
+                      >
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <p className="font-medium">{address.name}</p>
+                            <p className="text-sm text-muted-foreground">{address.phone}</p>
+                            <p className="text-sm mt-2">
+                              {address.address_line1}, {addressLine2}
+                              {address.city}, {address.state} - {address.pincode}
+                            </p>
+                          </div>
+                          {isSelected && (
+                            <Check className="w-5 h-5 text-primary" />
+                          )}
                         </div>
-                        {selectedAddress?.address_id === address.address_id && (
-                          <Check className="w-5 h-5 text-primary" />
-                        )}
-                      </div>
-                    </button>
-                  ))}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
