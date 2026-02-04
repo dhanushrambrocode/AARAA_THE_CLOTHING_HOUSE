@@ -14,7 +14,10 @@ export default function OrderDetail() {
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    loadOrder();
+    if (id) {
+      loadOrder();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
   
   const loadOrder = async () => {
