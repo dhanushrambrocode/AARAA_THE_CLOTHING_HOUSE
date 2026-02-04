@@ -91,10 +91,10 @@ export default function AdminProductForm() {
         uploadedUrls.push(uploadResponse.secure_url);
       }
       
-      setFormData(prev => ({
-        ...prev,
-        images: [...prev.images, ...uploadedUrls]
-      }));
+      setFormData(prev => {
+        const newImages = prev.images.concat(uploadedUrls);
+        return Object.assign({}, prev, { images: newImages });
+      });
       toast.success('Images uploaded');
     } catch (error) {
       console.error('Image upload failed:', error);
