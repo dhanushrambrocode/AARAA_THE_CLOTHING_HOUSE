@@ -18,7 +18,7 @@ import AdminProductForm from '@/pages/admin/ProductForm';
 import AdminOrders from '@/pages/admin/Orders';
 import AdminCategories from '@/pages/admin/Categories';
 import AuthCallback from '@/components/AuthCallback';
-import ProtectedRoute from '@/pages/ProtectedRoute';
+import ProtectedRoute from '@/components/ProtectedRoute';
 import AdminRoute from '@/components/AdminRoute';
 
 // Lazy load OrderDetail to avoid babel-metadata-plugin stack overflow
