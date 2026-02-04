@@ -183,7 +183,8 @@ export default function Home() {
                   </div>
                 </motion.div>
               </Link>
-            ))}
+            );
+          })}
           </div>
           
           <div className="text-center mt-12">
