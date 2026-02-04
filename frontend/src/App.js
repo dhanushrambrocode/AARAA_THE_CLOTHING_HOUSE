@@ -1,9 +1,9 @@
-import React, { lazy, Suspense } from 'react';
+import React from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import '@/App.css';
 
-// Pages - using lazy loading for OrderDetail to avoid babel issue
+// Pages
 import Home from '@/pages/Home';
 import Products from '@/pages/Products';
 import ProductDetail from '@/pages/ProductDetail';
@@ -11,6 +11,7 @@ import Cart from '@/pages/Cart';
 import Wishlist from '@/pages/Wishlist';
 import Checkout from '@/pages/Checkout';
 import Orders from '@/pages/Orders';
+import OrderDetail from '@/pages/OrderDetail';
 import Profile from '@/pages/Profile';
 import AdminDashboard from '@/pages/admin/Dashboard';
 import AdminProducts from '@/pages/admin/Products';
@@ -20,9 +21,6 @@ import AdminCategories from '@/pages/admin/Categories';
 import AuthCallback from '@/components/AuthCallback';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import AdminRoute from '@/components/AdminRoute';
-
-// Lazy load OrderDetail to avoid babel-metadata-plugin stack overflow
-const OrderDetail = lazy(() => import('@/pages/OrderDetail'));
 
 function AppRouter() {
   const location = useLocation();
