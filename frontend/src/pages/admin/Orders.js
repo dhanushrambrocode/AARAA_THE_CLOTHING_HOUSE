@@ -119,7 +119,7 @@ export default function AdminOrders() {
                     <p className="font-medium">₹{order.final_amount.toLocaleString()}</p>
                   </td>
                   <td className="p-4">
-                    <Badge className={ + getStatusColor(order.status)} text-white capitalize`}>
+                    <Badge className={getStatusColor(order.status) + ' text-white capitalize'}>
                       {order.status}
                     </Badge>
                   </td>
